@@ -70,7 +70,22 @@
     <section id="catering" class="negocio">
       <h2>Catering</h2>
       <p>Llevamos la cocina de El Sin Nombre a tu evento: reuniones de empresa, celebraciones y encuentros familiares. Cuéntanos la fecha, cuántas personas y qué tienes en mente, y te enviamos una propuesta.</p>
-      <!-- FOTOS -->
+      <div class="slider" aria-roledescription="carrusel" aria-label="Fotos de eventos de catering">
+        <ul class="slider-pista" tabindex="0">
+          <li><img src="img/catering/01-pasabocas.jpg" alt="Bandeja de pasabocas servidos en canoas y capacillos" width="1200" height="1200"></li>
+          <li><img src="img/catering/02-patacon-camaron.jpg" alt="Patacones con camarón, mango y eneldo" width="1200" height="1200" loading="lazy"></li>
+          <li><img src="img/catering/03-tartaletas-pollo.jpg" alt="Tartaletas de pollo con crema y limón; detrás, vasitos de postre" width="1200" height="1200" loading="lazy"></li>
+          <li><img src="img/catering/04-caja-carne.jpg" alt="Caja individual con carne asada, papas, ensalada y ají" width="1200" height="1200" loading="lazy"></li>
+          <li><img src="img/catering/05-postres.jpg" alt="Vasitos de postre en capas con gelatina verde y crocante" width="1200" height="1200" loading="lazy"></li>
+          <li><img src="img/catering/06-equipo-sirviendo.jpg" alt="El equipo de El Sin Nombre sirviendo pasabocas a los invitados" width="1200" height="1200" loading="lazy"></li>
+          <li><img src="img/catering/07-espumoso.jpg" alt="Servicio de vino espumoso con delantal de El Sin Nombre" width="1200" height="1200" loading="lazy"></li>
+          <li><img src="img/catering/08-estacion-bebidas.jpg" alt="Estación de bebidas con dispensadores de agua saborizada y galletas" width="1200" height="1200" loading="lazy"></li>
+          <li><img src="img/catering/09-tartaletas.jpg" alt="Tartaletas doradas con hoja de oro" width="1200" height="1200" loading="lazy"></li>
+        </ul>
+        <button class="slider-btn ant" type="button" aria-label="Foto anterior">‹</button>
+        <button class="slider-btn sig" type="button" aria-label="Foto siguiente">›</button>
+        <p class="slider-cuenta" aria-live="polite"></p>
+      </div>
       <a class="btn-wa" data-wa="Hola, quiero cotizar catering para un evento">Cotiza tu evento</a>
     </section>
 
@@ -124,6 +139,25 @@
       a.rel = "noopener";
     });
     document.getElementById("anio").textContent = new Date().getFullYear();
+    document.querySelectorAll(".slider").forEach(function (sl) {
+      var pista = sl.querySelector(".slider-pista");
+      var total = pista.children.length;
+      var cuenta = sl.querySelector(".slider-cuenta");
+      function actual() { return Math.round(pista.scrollLeft / pista.clientWidth); }
+      function pinta() { cuenta.textContent = (actual() + 1) + " / " + total; }
+      function ir(d) {
+        var n = (actual() + d + total) % total;
+        pista.scrollTo({ left: n * pista.clientWidth, behavior: "smooth" });
+      }
+      sl.querySelector(".ant").addEventListener("click", function () { ir(-1); });
+      sl.querySelector(".sig").addEventListener("click", function () { ir(1); });
+      pista.addEventListener("keydown", function (e) {
+        if (e.key === "ArrowLeft") { e.preventDefault(); ir(-1); }
+        if (e.key === "ArrowRight") { e.preventDefault(); ir(1); }
+      });
+      pista.addEventListener("scroll", function () { requestAnimationFrame(pinta); }, { passive: true });
+      pinta();
+    });
   </script>
 </body>
 </html>

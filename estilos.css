@@ -154,3 +154,23 @@ h3 { font-size: 1rem; margin: 1.75rem 0 .5rem; text-transform: uppercase; letter
   background: var(--negro); color: var(--blanco);
   font-weight: 600; text-decoration: none;
 }
+
+/* ---------- Slider de fotos (catering) ---------- */
+.slider { position: relative; margin: 1.5rem 0; }
+.slider-pista {
+  display: flex; list-style: none; margin: 0; padding: 0;
+  overflow-x: auto; scroll-snap-type: x mandatory; scrollbar-width: none;
+  border-radius: .5rem;
+}
+.slider-pista::-webkit-scrollbar { display: none; }
+.slider-pista li { flex: 0 0 100%; scroll-snap-align: start; }
+.slider-pista img { display: block; width: 100%; height: auto; aspect-ratio: 1 / 1; object-fit: cover; }
+.slider-btn {
+  position: absolute; top: 50%; transform: translateY(-50%);
+  width: 2.75rem; height: 2.75rem; border-radius: 50%;
+  border: 2px solid var(--blanco); background: rgba(17,17,17,.75); color: var(--blanco);
+  font-size: 1.75rem; line-height: 1; cursor: pointer;
+}
+.slider-btn.ant { left: .5rem; }
+.slider-btn.sig { right: .5rem; }
+.slider-cuenta { text-align: center; margin: .5rem 0 0; color: var(--gris); font-size: .9rem; }
