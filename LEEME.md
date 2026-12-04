@@ -21,6 +21,8 @@ Para verla: descomprimir y doble clic en `index.html`.
 | Fotos | donde dice `<!-- FOTOS -->`: `<div class="fotos"><img src="img/nombre.jpg" alt="qué se ve" loading="lazy"></div>` |
 | Redes sociales | en el pie, donde dice `<!-- Redes sociales -->` |
 
+**Slider de catering:** las fotos están en `img/catering/` (cuadradas, 1200×1200). Para agregar una, copiar una línea `<li><img ...></li>` dentro de `class="slider-pista"` y cambiar el nombre y el `alt`. El contador y las flechas se ajustan solos.
+
 **Fotos:** JPG horizontal, máximo ~1600 px de ancho y menos de 300 KB cada una.
 
 ## Publicar en Cloudflare Pages (gratis)
